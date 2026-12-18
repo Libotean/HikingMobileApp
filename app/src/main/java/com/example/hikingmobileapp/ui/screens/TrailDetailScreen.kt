@@ -27,7 +27,10 @@ import androidx.compose.ui.unit.dp
 
 import com.example.hikingmobileapp.R
 import com.example.hikingmobileapp.data.TrailRepository
+import com.example.hikingmobileapp.data.remote.CurrentWeather
 import com.example.hikingmobileapp.model.Trail
+import com.example.hikingmobileapp.ui.WeatherUiState
+import com.example.hikingmobileapp.ui.weatherDescription
 import com.example.hikingmobileapp.ui.theme.HikingMobileAppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -35,6 +38,7 @@ import com.example.hikingmobileapp.ui.theme.HikingMobileAppTheme
 fun TrailDetailScreen(
     trail: Trail,
     isFavorite: Boolean,
+    weather: WeatherUiState,
     onToggleFavorite: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
@@ -81,6 +85,28 @@ fun TrailDetailScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Afisare simpla; se inlocuieste cu WeatherCard (#45) cand e gata
+            Text(
+                text = stringResource(R.string.weather_title),
+                style = MaterialTheme.typography.titleMedium
+            )
+            when (weather) {
+                WeatherUiState.Loading -> Text(stringResource(R.string.weather_loading))
+                WeatherUiState.Error -> Text(stringResource(R.string.weather_error))
+                is WeatherUiState.Success -> {
+                    Text(stringResource(weatherDescription(weather.weather.weatherCode)))
+                    Text(
+                        stringResource(
+                            R.string.weather_values,
+                            weather.weather.temperature,
+                            weather.weather.windSpeed
+                        )
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
             Text(
                 text = trail.description,
                 style = MaterialTheme.typography.bodyLarge
@@ -108,6 +134,7 @@ fun TrailDetailScreenPreview() {
         TrailDetailScreen(
             trail = TrailRepository.getAll().first(),
             isFavorite = false,
+            weather = WeatherUiState.Success(CurrentWeather(temperature = 4.1, weatherCode = 2, windSpeed = 5.8)),
             onToggleFavorite = {},
             onBack = {}
         )
@@ -121,6 +148,7 @@ fun TrailDetailScreenFavoritePreview() {
         TrailDetailScreen(
             trail = TrailRepository.getAll().first(),
             isFavorite = true,
+            weather = WeatherUiState.Error,
             onToggleFavorite = {},
             onBack = {}
         )

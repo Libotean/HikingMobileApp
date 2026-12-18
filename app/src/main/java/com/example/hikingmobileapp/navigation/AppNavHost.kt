@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.hikingmobileapp.data.TrailRepository
 import com.example.hikingmobileapp.ui.FavoritesViewModel
+import com.example.hikingmobileapp.ui.TrailDetailViewModel
 import com.example.hikingmobileapp.ui.screens.FavoritesScreen
 import com.example.hikingmobileapp.ui.screens.TrailDetailScreen
 import com.example.hikingmobileapp.ui.screens.TrailListScreen
@@ -38,10 +39,14 @@ fun AppNavHost(modifier: Modifier = Modifier) {
         composable<TrailDetail> { backStackEntry ->
             val detail: TrailDetail = backStackEntry.toRoute()
             val trail = TrailRepository.getById(detail.id)
+            // Creat aici, deci traieste cat ecranul de detaliu; primeste id-ul din ruta
+            val detailViewModel: TrailDetailViewModel = viewModel()
+            val weather by detailViewModel.weather.collectAsStateWithLifecycle()
             if (trail != null) {
                 TrailDetailScreen(
                     trail = trail,
                     isFavorite = favorites.any { it.id == trail.id },
+                    weather = weather,
                     onToggleFavorite = { favoritesViewModel.onToggleFavorite(trail.id) },
                     onBack = { navController.popBackStack() }
                 )
