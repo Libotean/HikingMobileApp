@@ -20,9 +20,18 @@ Aplicație mobilă de ghidaj și planificare pentru trasee montane.
 ## DEADLINES KB
 ### 2 - liste - DONE
 ### 3 - stocare dispozitiv - DONE
-
+### 4 - accesare REST API - in progress
 <br>
 
+## Funcționalități implementate
+- Listă cu trasee montane (nume, lungime, marcaj).
+- Ecran de detaliu la selectarea unui traseu, cu buton de întoarcere.
+- Trasee favorite salvate local cu Room, păstrate după repornirea aplicației.
+- Vremea curentă la punctul de start al traseului (temperatură, vânt, descriere), cu mesaj de încărcare și de eroare când nu e internet.
+
+## API folosit
+- Open-Meteo (https://open-meteo.com/): vremea curentă după coordonatele traseului. Nu cere cheie API.
+- Cererile se fac cu Retrofit, iar răspunsul JSON e citit cu kotlinx-serialization.
 ## Stadiu actual proiect
 | Listă trasee | Ecran detalii traseu | Ecran favorite gol |
 |---|---|---|
