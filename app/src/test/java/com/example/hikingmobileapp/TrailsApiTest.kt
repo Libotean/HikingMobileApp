@@ -2,6 +2,7 @@ package com.example.hikingmobileapp
 
 import com.example.hikingmobileapp.data.remote.TrailsApi
 import com.example.hikingmobileapp.data.remote.bboxAround
+import com.example.hikingmobileapp.data.remote.toTrailItems
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -27,6 +28,16 @@ class TrailsApiTest {
         println("Trasee in jurul Baii Mari: ${response.results.size}")
         response.results.take(3).forEach { println("  ${it.id} | ${it.name} | ${it.group} | ${it.symbolId}") }
         assertTrue(response.results.isNotEmpty())
+    }
+
+    @Test
+    fun toTrailItems_onRealTrailsAroundBrasov() = runBlocking {
+        val response = TrailsApi.instance.getTrailsInArea(bboxAround(45.6427, 25.5887, 25.0))
+        val items = toTrailItems(response.results)
+
+        println("Brasov: ${response.results.size} de la server, ${items.size} pastrate")
+        println("  marcaje: ${items.groupingBy { it.marking }.eachCount()}")
+        assertTrue(items.isNotEmpty())
     }
 
     @Test
