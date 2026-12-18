@@ -43,7 +43,7 @@ fun TrailListScreen(
         )
 
         LazyColumn {
-            items(trails) { trail ->
+            items(trails, key = { it.id }) { trail ->
                 TrailCard(trail = trail, onClick = {onTrailClick(trail.id)})
             }
         }
