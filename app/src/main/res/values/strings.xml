@@ -7,4 +7,9 @@
     <string name="back">Inapoi</string>
     <string name="trails_title">Trasee montane</string>
     <string name="favorites_title">Favorite</string>
+    <string name="weather_title">Vremea acum</string>
+    <string name="weather_loading">Se incarca…</string>
+    <string name="weather_unavailable">Vremea nu e disponibila</string>
+    <string name="weather_temperature">%1$.1f °C</string>
+    <string name="weather_wind">Vant: %1$.1f km/h</string>
 </resources>
