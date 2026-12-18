@@ -30,6 +30,7 @@ import com.example.hikingmobileapp.data.TrailRepository
 import com.example.hikingmobileapp.data.remote.CurrentWeather
 import com.example.hikingmobileapp.model.Trail
 import com.example.hikingmobileapp.ui.WeatherUiState
+import com.example.hikingmobileapp.ui.components.WeatherCard
 import com.example.hikingmobileapp.ui.weatherDescription
 import com.example.hikingmobileapp.ui.theme.HikingMobileAppTheme
 
@@ -85,25 +86,14 @@ fun TrailDetailScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Afisare simpla; se inlocuieste cu WeatherCard (#45) cand e gata
-            Text(
-                text = stringResource(R.string.weather_title),
-                style = MaterialTheme.typography.titleMedium
+            // Din starea ViewModel-ului scoatem valorile simple pe care le cere WeatherCard
+            val current = (weather as? WeatherUiState.Success)?.weather
+            WeatherCard(
+                isLoading = weather is WeatherUiState.Loading,
+                temperature = current?.temperature,
+                windSpeed = current?.windSpeed,
+                description = current?.let { stringResource(weatherDescription(it.weatherCode)) } ?: ""
             )
-            when (weather) {
-                WeatherUiState.Loading -> Text(stringResource(R.string.weather_loading))
-                WeatherUiState.Error -> Text(stringResource(R.string.weather_error))
-                is WeatherUiState.Success -> {
-                    Text(stringResource(weatherDescription(weather.weather.weatherCode)))
-                    Text(
-                        stringResource(
-                            R.string.weather_values,
-                            weather.weather.temperature,
-                            weather.weather.windSpeed
-                        )
-                    )
-                }
-            }
 
             Spacer(modifier = Modifier.height(16.dp))
 
