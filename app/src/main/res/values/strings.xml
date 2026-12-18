@@ -11,6 +11,7 @@
     <string name="trails_error">Nu s-au putut incarca traseele</string>
     <string name="retry">Reincearca</string>
     <string name="city_label">Oras</string>
+    <string name="search_trail">Cauta traseu</string>
     <string name="no_trails">Nu s-au gasit trasee</string>
     <string name="weather_title">Vremea acum</string>
     <string name="weather_loading">Se incarca…</string>

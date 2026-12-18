@@ -46,6 +46,8 @@ fun TrailListScreen(
     cities: List<City>,
     selectedCity: City,
     onCitySelected: (City) -> Unit,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
     state: TrailListUiState,
     onRetry: () -> Unit,
     onTrailClick: (Int) -> Unit,
@@ -72,6 +74,17 @@ fun TrailListScreen(
             selectedCity = selectedCity,
             onCitySelected = onCitySelected,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+        )
+
+        // Cautare dupa nume in traseele orasului ales; filtrarea o face ViewModel-ul
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = onSearchQueryChange,
+            label = { Text(stringResource(R.string.search_trail)) },
+            singleLine = true,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
         )
 
         when (state) {
@@ -165,6 +178,8 @@ private fun TrailListPreview(state: TrailListUiState) {
             cities = Cities.all,
             selectedCity = Cities.all.first(),
             onCitySelected = {},
+            searchQuery = "",
+            onSearchQueryChange = {},
             state = state,
             onRetry = {},
             onTrailClick = {},

@@ -33,11 +33,14 @@ fun AppNavHost(modifier: Modifier = Modifier) {
         composable<TrailList> {
             val listViewModel: TrailListViewModel = viewModel()
             val selectedCity by listViewModel.selectedCity.collectAsStateWithLifecycle()
+            val searchQuery by listViewModel.searchQuery.collectAsStateWithLifecycle()
             val state by listViewModel.state.collectAsStateWithLifecycle()
             TrailListScreen(
                 cities = listViewModel.cities,
                 selectedCity = selectedCity,
                 onCitySelected = listViewModel::onCitySelected,
+                searchQuery = searchQuery,
+                onSearchQueryChange = listViewModel::onSearchQueryChange,
                 state = state,
                 onRetry = listViewModel::loadTrails,
                 onTrailClick = { id -> navController.navigate(TrailDetail(id)) },
