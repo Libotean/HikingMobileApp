@@ -7,6 +7,12 @@
     <string name="back">Inapoi</string>
     <string name="trails_title">Trasee montane</string>
     <string name="favorites_title">Favorite</string>
+    <string name="trails_loading">Se incarca traseele…</string>
+    <string name="trails_error">Nu s-au putut incarca traseele</string>
+    <string name="retry">Reincearca</string>
+    <string name="city_label">Oras</string>
+    <string name="search_trail">Cauta traseu</string>
+    <string name="no_trails">Nu s-au gasit trasee</string>
     <string name="weather_title">Vremea acum</string>
     <string name="weather_loading">Se incarca…</string>
     <string name="weather_unavailable">Vremea nu e disponibila</string>

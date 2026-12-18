@@ -58,7 +58,11 @@ fun FavoritesScreen(
             LazyColumn {
                 items(trails, key = { it.id }) { trail ->
                     Column {
-                        TrailCard(trail = trail, onClick = { onTrailClick(trail.id) })
+                        TrailCard(
+                            name = trail.name,
+                            marking = trail.marking,
+                            onClick = { onTrailClick(trail.id) }
+                        )
                         TextButton(
                             onClick = { onRemove(trail.id) },
                             modifier = Modifier.padding(horizontal = 16.dp)
