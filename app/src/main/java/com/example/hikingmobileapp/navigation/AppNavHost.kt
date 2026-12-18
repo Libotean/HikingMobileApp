@@ -12,6 +12,7 @@ import androidx.navigation.toRoute
 import com.example.hikingmobileapp.data.TrailRepository
 import com.example.hikingmobileapp.ui.FavoritesViewModel
 import com.example.hikingmobileapp.ui.TrailDetailViewModel
+import com.example.hikingmobileapp.ui.TrailListViewModel
 import com.example.hikingmobileapp.ui.screens.FavoritesScreen
 import com.example.hikingmobileapp.ui.screens.TrailDetailScreen
 import com.example.hikingmobileapp.ui.screens.TrailListScreen
@@ -30,7 +31,15 @@ fun AppNavHost(modifier: Modifier = Modifier) {
         modifier = modifier
     ) {
         composable<TrailList> {
+            val listViewModel: TrailListViewModel = viewModel()
+            val selectedCity by listViewModel.selectedCity.collectAsStateWithLifecycle()
+            val state by listViewModel.state.collectAsStateWithLifecycle()
             TrailListScreen(
+                cities = listViewModel.cities,
+                selectedCity = selectedCity,
+                onCitySelected = listViewModel::onCitySelected,
+                state = state,
+                onRetry = listViewModel::loadTrails,
                 onTrailClick = { id -> navController.navigate(TrailDetail(id)) },
                 onFavoritesClick = { navController.navigate(Favorites) }
             )
