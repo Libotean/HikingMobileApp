@@ -13,6 +13,10 @@
     <string name="city_label">Oras</string>
     <string name="search_trail">Cauta traseu</string>
     <string name="no_trails">Nu s-au gasit trasee</string>
+    <string name="trail_loading">Se incarca traseul…</string>
+    <string name="trail_error">Nu s-au putut incarca detaliile traseului</string>
+    <string name="trail_length">Lungime: %1$.1f km</string>
+    <string name="trail_marking">Marcaj: %1$s</string>
     <string name="weather_title">Vremea acum</string>
     <string name="weather_loading">Se incarca…</string>
     <string name="weather_unavailable">Vremea nu e disponibila</string>

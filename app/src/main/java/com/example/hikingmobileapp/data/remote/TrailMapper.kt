@@ -1,5 +1,6 @@
 package com.example.hikingmobileapp.data.remote
 
+import com.example.hikingmobileapp.model.TrailDetails
 import com.example.hikingmobileapp.model.TrailItem
 
 // Transformarea raspunsului de la Waymarked Trails in traseele afisate de aplicatie
@@ -9,6 +10,25 @@ fun toTrailItems(results: List<TrailSummary>): List<TrailItem> =
     results
         .filter { it.group == "LOC" || it.group == "REG" }
         .map { TrailItem(it.id, it.name ?: "Traseu fara nume", markingFromSymbol(it.symbolId)) }
+
+fun toTrailDetails(response: TrailDetailsResponse): TrailDetails {
+    // Primul punct al primei poteci = startul traseului, in metri EPSG:3857 [x, y]
+    val start = response.route.main
+        .flatMap { it.ways }
+        .firstOrNull()
+        ?.geometry?.coordinates?.firstOrNull()
+
+    return TrailDetails(
+        id = response.id,
+        name = response.name ?: "Traseu fara nume",
+        marking = markingFromSymbol(response.symbolId),
+        lengthKm = response.route.length / 1000,
+        description = response.description,
+        itinerary = response.itinerary,
+        startLat = start?.let { yToLat(it[1]) },
+        startLon = start?.let { xToLon(it[0]) }
+    )
+}
 
 private val shapes = mapOf(
     "stripe" to "Banda",

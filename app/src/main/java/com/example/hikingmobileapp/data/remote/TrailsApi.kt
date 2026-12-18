@@ -11,7 +11,9 @@ import retrofit2.http.Headers
 import retrofit2.http.Path
 import retrofit2.http.Query
 import kotlin.math.PI
+import kotlin.math.atan
 import kotlin.math.cos
+import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.tan
 
@@ -110,3 +112,8 @@ fun bboxAround(lat: Double, lon: Double, radiusKm: Double): String {
 private fun lonToX(lon: Double): Double = lon * PI / 180 * EARTH_RADIUS_M
 
 private fun latToY(lat: Double): Double = ln(tan(PI / 4 + lat * PI / 360)) * EARTH_RADIUS_M
+
+// Invers: din metri EPSG:3857 (punctele traseului) inapoi in grade, pentru vreme si harta
+fun xToLon(x: Double): Double = x / EARTH_RADIUS_M * 180 / PI
+
+fun yToLat(y: Double): Double = (2 * atan(exp(y / EARTH_RADIUS_M)) - PI / 2) * 180 / PI
