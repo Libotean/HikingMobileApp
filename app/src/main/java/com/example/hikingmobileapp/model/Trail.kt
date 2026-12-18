@@ -6,5 +6,7 @@ data class Trail(
     val lengthKm: Double,
     val marking: String,
     val zone: String,
-    val description: String
+    val description: String,
+    val lat: Double,
+    val lon: Double
 )
