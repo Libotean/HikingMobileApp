@@ -2,6 +2,7 @@ package com.example.hikingmobileapp
 
 import com.example.hikingmobileapp.data.remote.TrailsApi
 import com.example.hikingmobileapp.data.remote.bboxAround
+import com.example.hikingmobileapp.data.remote.toTrailDetails
 import com.example.hikingmobileapp.data.remote.toTrailItems
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -49,5 +50,15 @@ class TrailsApiTest {
         println("${details.name}: ${details.route.length / 1000} km, $points puncte, ${details.itinerary}")
         assertTrue(details.route.length > 0)
         assertTrue(points > 0)
+    }
+
+    @Test
+    fun toTrailDetails_startIsNearBreb() = runBlocking {
+        val details = toTrailDetails(TrailsApi.instance.getTrailDetails(9724838))
+
+        println("${details.name} | ${details.marking} | ${details.lengthKm} km | start ${details.startLat}, ${details.startLon}")
+        // Breb e la ~47.75 N, 23.90 E; startul traseului trebuie sa fie pe aproape
+        assertEquals(47.75, details.startLat!!, 0.1)
+        assertEquals(23.90, details.startLon!!, 0.1)
     }
 }
