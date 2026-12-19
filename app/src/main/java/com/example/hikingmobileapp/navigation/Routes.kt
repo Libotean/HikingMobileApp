@@ -10,3 +10,6 @@ data class TrailDetail(val id: Int)
 
 @Serializable
 object Favorites
+
+@Serializable
+data class TrailMapRoute(val id: Int)

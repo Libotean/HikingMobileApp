@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -30,9 +31,11 @@ import com.example.hikingmobileapp.data.remote.CurrentWeather
 import com.example.hikingmobileapp.model.TrailDetails
 import com.example.hikingmobileapp.ui.TrailDetailsUiState
 import com.example.hikingmobileapp.ui.WeatherUiState
+import com.example.hikingmobileapp.ui.components.TrailMap
 import com.example.hikingmobileapp.ui.components.WeatherCard
 import com.example.hikingmobileapp.ui.weatherDescription
 import com.example.hikingmobileapp.ui.theme.HikingMobileAppTheme
+import org.osmdroid.util.GeoPoint
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,6 +46,7 @@ fun TrailDetailScreen(
     onRetry: () -> Unit,
     // Ecranul trimite inapoi traseul afisat, ca favoritul sa se salveze cu nume si marcaj
     onToggleFavorite: (TrailDetails) -> Unit,
+    onMapClick: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ){
@@ -80,7 +84,8 @@ fun TrailDetailScreen(
                     details = details.details,
                     isFavorite = isFavorite,
                     weather = weather,
-                    onToggleFavorite = { onToggleFavorite(details.details) }
+                    onToggleFavorite = { onToggleFavorite(details.details) },
+                    onMapClick = onMapClick
                 )
         }
     }
@@ -91,7 +96,8 @@ private fun TrailDetailsContent(
     details: TrailDetails,
     isFavorite: Boolean,
     weather: WeatherUiState,
-    onToggleFavorite: () -> Unit
+    onToggleFavorite: () -> Unit,
+    onMapClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -120,6 +126,18 @@ private fun TrailDetailsContent(
         Text(stringResource(R.string.trail_length, details.lengthKm))
         Spacer(modifier = Modifier.height(12.dp))
         Text(stringResource(R.string.trail_marking, details.marking))
+
+        // Unele trasee nu au puncte; atunci nu are ce sa arate harta
+        if (details.lines.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(24.dp))
+            TrailMap(
+                lines = details.lines,
+                onClick = onMapClick,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(220.dp)
+            )
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -162,8 +180,7 @@ private val previewDetails = TrailDetails(
     lengthKm = 8.7,
     description = "sat Breb – Valea Sunatoarelor – Varful Pietrarul – Varful Gutai",
     itinerary = listOf("Sat Breb", "Varful Gutai"),
-    startLat = 47.73,
-    startLon = 23.88
+    lines = listOf(listOf(GeoPoint(47.73, 23.88), GeoPoint(47.75, 23.90)))
 )
 
 @Preview(showBackground = true)
@@ -176,6 +193,7 @@ fun TrailDetailScreenPreview() {
             weather = WeatherUiState.Success(CurrentWeather(temperature = 4.1, weatherCode = 2, windSpeed = 5.8)),
             onRetry = {},
             onToggleFavorite = {},
+            onMapClick = {},
             onBack = {}
         )
     }
@@ -191,6 +209,7 @@ fun TrailDetailScreenLoadingPreview() {
             weather = WeatherUiState.Loading,
             onRetry = {},
             onToggleFavorite = {},
+            onMapClick = {},
             onBack = {}
         )
     }
@@ -206,6 +225,7 @@ fun TrailDetailScreenErrorPreview() {
             weather = WeatherUiState.Error,
             onRetry = {},
             onToggleFavorite = {},
+            onMapClick = {},
             onBack = {}
         )
     }

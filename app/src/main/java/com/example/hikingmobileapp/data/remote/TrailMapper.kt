@@ -2,6 +2,7 @@ package com.example.hikingmobileapp.data.remote
 
 import com.example.hikingmobileapp.model.TrailDetails
 import com.example.hikingmobileapp.model.TrailItem
+import org.osmdroid.util.GeoPoint
 
 // Transformarea raspunsului de la Waymarked Trails in traseele afisate de aplicatie
 
@@ -12,11 +13,10 @@ fun toTrailItems(results: List<TrailSummary>): List<TrailItem> =
         .map { TrailItem(it.id, it.name ?: "Traseu fara nume", markingFromSymbol(it.symbolId)) }
 
 fun toTrailDetails(response: TrailDetailsResponse): TrailDetails {
-    // Primul punct al primei poteci = startul traseului, in metri EPSG:3857 [x, y]
-    val start = response.route.main
+    // Fiecare bucata de poteca devine o linie; punctele vin in metri EPSG:3857 [x, y] si le trecem in grade
+    val lines = response.route.main
         .flatMap { it.ways }
-        .firstOrNull()
-        ?.geometry?.coordinates?.firstOrNull()
+        .map { way -> way.geometry.coordinates.map { GeoPoint(yToLat(it[1]), xToLon(it[0])) } }
 
     return TrailDetails(
         id = response.id,
@@ -25,8 +25,7 @@ fun toTrailDetails(response: TrailDetailsResponse): TrailDetails {
         lengthKm = response.route.length / 1000,
         description = response.description,
         itinerary = response.itinerary,
-        startLat = start?.let { yToLat(it[1]) },
-        startLon = start?.let { xToLon(it[0]) }
+        lines = lines
     )
 }
 

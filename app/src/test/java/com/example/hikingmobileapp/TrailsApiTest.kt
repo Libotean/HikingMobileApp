@@ -56,9 +56,10 @@ class TrailsApiTest {
     fun toTrailDetails_startIsNearBreb() = runBlocking {
         val details = toTrailDetails(TrailsApi.instance.getTrailDetails(9724838))
 
-        println("${details.name} | ${details.marking} | ${details.lengthKm} km | start ${details.startLat}, ${details.startLon}")
+        val start = details.start!!
+        println("${details.name} | ${details.marking} | ${details.lengthKm} km | ${details.lines.size} linii | start ${start.latitude}, ${start.longitude}")
         // Breb e la ~47.75 N, 23.90 E; startul traseului trebuie sa fie pe aproape
-        assertEquals(47.75, details.startLat!!, 0.1)
-        assertEquals(23.90, details.startLon!!, 0.1)
+        assertEquals(47.75, start.latitude, 0.1)
+        assertEquals(23.90, start.longitude, 0.1)
     }
 }
