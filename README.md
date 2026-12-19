@@ -5,38 +5,63 @@ Aplicație mobilă de ghidaj și planificare pentru trasee montane.
 
 ### SCENARIU DE UTILIZARE
 - Un pasionat de drumeții montane, vrea să meargă sâmbătă pe munte, lângă Baia Mare.
-- Deschide aplicația, selectează Munții Igniș și alege traseul spre vârf, unde vede lungimea și marcajul traseului și prognoza meteo pentru sâmbătă.
-- Sâmbătă, pe traseu, accesează detaliile salvate offline și își verifică poziția GPS la bifurcații, pentru a nu se îndepărta de traseu.
-- Seara marchează tura ca parcursă și adaugă o notiță în istoric, pentru drumețiile viitoare.
+- Deschide aplicația, selectează orasul sau apasa "In jurul meu" și alege traseul spre vârf, unde vede lungimea traseului, marcajul acestuia, detalii si vremea curenta.
+- Poate salva traseul la favorite.
+- Pe harta, isi observa pozitia curenta față de traseu.
 
 ### OBIECTIVE
 
-- Afișarea traseelor montane dintr-o zonă selectată într-o listă cu numele, lungimea și marcajul fiecărui traseu.
+- Afișarea traseelor montane dintr-o zonă selectată într-o listă cu numele și marcajul fiecărui traseu.
 - Afișarea detaliilor unui traseu la selectarea lui din listă.
-- Salvarea locală a traseelor favorite și a turelor parcurse, păstrate după repornirea aplicației.
-- Preluarea traseelor din OpenStreetMap (Overpass API) și a prognozei meteo pentru zona traseului din Open-Meteo.
+- Preluarea traseelor din OpenStreetMap (Waymarked Trails) și a vremii curente pentru zona traseului din Open-Meteo.
 - Afișarea traseului pe hartă și a poziției curente a utilizatorului, folosind GPS-ul.
+- Salvarea locală a traseelor favorite, păstrate după repornirea aplicației
 
 ## DEADLINES KB
 ### 2 - liste - DONE
 ### 3 - stocare dispozitiv - DONE
-### 4 - accesare REST API - in progress
+### 4 - accesare REST API - DONE
+Munca s-a organizat cu issue-uri în GitHub Projects, câte un branch și un PR pentru fiecare issue.
 <br>
 
 ## Funcționalități implementate
-- Listă cu trasee montane (nume, lungime, marcaj).
-- Ecran de detaliu la selectarea unui traseu, cu buton de întoarcere.
-- Trasee favorite salvate local cu Room, păstrate după repornirea aplicației.
-- Vremea curentă la punctul de start al traseului (temperatură, vânt, descriere), cu mesaj de încărcare și de eroare când nu e internet.
+- alegerea orașului dintr-o listă și traseele marcate din aproximativ 25 km în jur;
+- căutare după nume în listă;
+- „În jurul meu”: traseele din jurul poziției telefonului, cu permisiunea cerută la rulare; dacă se refuză, aplicația merge mai departe cu orașele;
+- detaliul traseului: nume, start - final, lungime, marcaj, descriere;
+- harta traseului: linia traseului, startul și poziția utilizatorului;
+- harta pe tot ecranul, cu zoom și mutare, deschisă prin apăsare pe harta din detaliu;
+- vremea curentă la startul traseului: temperatură, vânt, descriere;
+- favorite salvate cu Room, care rămân după repornire;
+- mesaje „Se încarcă…” și eroare cu „Reîncearcă” când nu e internet
 
-## API folosit
-- Open-Meteo (https://open-meteo.com/): vremea curentă după coordonatele traseului. Nu cere cheie API.
-- Cererile se fac cu Retrofit, iar răspunsul JSON e citit cu kotlinx-serialization.
-## Stadiu actual proiect
-| Listă trasee | Ecran detalii traseu | Ecran favorite gol |
-|---|---|---|
-| <img width="270" height="570" alt="Screenshot_20261124_201750_com example hikingmobileapp" src="https://github.com/user-attachments/assets/271e4120-67b0-4085-b997-9bacef4b001c" />| <img width="270" height="570" alt="Screenshot_20261124_201757_com example hikingmobileapp" src="https://github.com/user-attachments/assets/8aab12a9-0d8f-4112-88f5-2b749ccebe82" />| <img width="270" height="570" alt="Screenshot_20261124_201805_com example hikingmobileapp" src="https://github.com/user-attachments/assets/9b6547dd-6812-447e-bd9e-ac0ad685778c" />|
+## API folosite
+- Waymarked Trails (https://hiking.waymarkedtrails.org/), cu date din OpenStreetMap:
+  - lista traseelor dintr-o zonă: api/v1/list/by_area;
+  - detaliile unui traseu: api/v1/details/relation/{id}, adică lungimea, marcajul, descrierea și punctele traseului.
+- Open-Meteo (https://api.open-meteo.com/v1/forecast): temperatura, codul meteo și vântul la coordonatele startului.
+- Hărțile OpenStreetMap (tile.openstreetmap.org), prin biblioteca osmdroid.
 
-| Traseu adăugat la favorite | Trasee favorite |
-|---|---|
-| <img width="270" height="570" alt="Screenshot_20261124_201812_com example hikingmobileapp" src="https://github.com/user-attachments/assets/f5797c44-f62c-4371-a4fa-9cf9e2e3b61b" /> | <img width="270" height="570" alt="Screenshot_20261124_202019_com example hikingmobileapp" src="https://github.com/user-attachments/assets/daa9cf79-d55d-4385-b1a2-8b97578d5841" />
+Cererile se fac cu Retrofit, iar JSON-ul se citește cu kotlinx-serialization.
+
+## Tehnologii
+
+Kotlin, Jetpack Compose, Navigation Compose (rute type-safe), Room, ViewModel + StateFlow (MVVM), Retrofit + kotlinx-serialization, osmdroid, LocationManager (GPS).
+
+## Instrucțiuni de rulare
+
+1. `git clone` cu adresa repo-ului.
+2. Îl deschizi în Android Studio și aștepți `Gradle Sync`.
+3. Run pe emulator sau telefon cu Android 7.0+ (minSdk 24).
+4. E nevoie de internet, pentru trasee, vreme și hărți.
+5. Pentru „În jurul meu”: accepți permisiunea de locație și ții locația pornită. Pe emulator, locația se setează din Extended Controls (cele trei puncte) → Location.
+6. Dacă emulatorul nu are internet: Device Manager → ⋮ → Cold Boot Now.
+
+## Capturi de ecran
+| Lista de trasee                                                         | În jurul meu | Detaliul traseului |
+|-------------------------------------------------------------------------|---|---|
+| <img src="capturi_ecran/lista.jpg" width="270" alt="Lista de trasee" /> | <img src="capturi_ecran/in-jurul-meu.jpg" width="270" alt="In jurul meu" /> | <img src="capturi_ecran/detaliu.jpg" width="270" alt="Detaliul traseului" /> |
+
+| Harta pe tot ecranul | Favorite | Favorite goale                                                                |
+|---|---|-------------------------------------------------------------------------------|
+| <img src="capturi_ecran/harta.jpg" width="270" alt="Harta pe tot ecranul" /> | <img src="capturi_ecran/favorite.jpg" width="270" alt="Favorite" /> | <img src="capturi_ecran/favorite_gol.jpg" width="270" alt="Favorite goale" /> |
