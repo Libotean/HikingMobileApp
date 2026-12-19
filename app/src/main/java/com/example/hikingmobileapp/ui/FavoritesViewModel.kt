@@ -9,35 +9,35 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.hikingmobileapp.data.FavoriteDao
 import com.example.hikingmobileapp.data.FavoriteTrail
 import com.example.hikingmobileapp.data.HikingDatabase
-import com.example.hikingmobileapp.data.TrailRepository
-import com.example.hikingmobileapp.model.Trail
+import com.example.hikingmobileapp.model.TrailDetails
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class FavoritesViewModel(private val dao: FavoriteDao) : ViewModel() {
 
-    // Room da un Flow de id-uri; il transformam in trasee si il tinem ca StateFlow
-    val favorites: StateFlow<List<Trail>> =
+    // Room da un Flow cu favoritele (deja cu nume si marcaj); il tinem ca StateFlow
+    val favorites: StateFlow<List<FavoriteTrail>> =
         dao.getAll()
-            .map { list -> list.mapNotNull { TrailRepository.getById(it.trailId) } }
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5_000),
                 initialValue = emptyList()
             )
 
-    fun onToggleFavorite(id: Int) {
+    fun onToggleFavorite(trail: TrailDetails) {
         viewModelScope.launch {
-            if (favorites.value.any { it.id == id }) dao.delete(FavoriteTrail(id))
-            else dao.insert(FavoriteTrail(id))
+            val existing = favorites.value.find { it.trailId == trail.id }
+            if (existing != null) dao.delete(existing)
+            else dao.insert(FavoriteTrail(trail.id, trail.name, trail.marking))
         }
     }
 
     fun onRemove(id: Int) {
-        viewModelScope.launch { dao.delete(FavoriteTrail(id)) }
+        viewModelScope.launch {
+            favorites.value.find { it.trailId == id }?.let { dao.delete(it) }
+        }
     }
 
     companion object {

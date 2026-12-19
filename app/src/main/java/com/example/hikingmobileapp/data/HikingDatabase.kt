@@ -5,7 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [FavoriteTrail::class], version = 1, exportSchema = false)
+@Database(entities = [FavoriteTrail::class], version = 2, exportSchema = false)
 abstract class HikingDatabase : RoomDatabase() {
 
     abstract fun favoriteDao(): FavoriteDao
@@ -20,7 +20,10 @@ abstract class HikingDatabase : RoomDatabase() {
                     context.applicationContext,
                     HikingDatabase::class.java,
                     "hiking_database"
-                ).build().also { instance = it }
+                )
+                    // La schimbarea versiunii, sterge tabelele vechi (favoritele vechi se pierd o data)
+                    .fallbackToDestructiveMigration(dropAllTables = true)
+                    .build().also { instance = it }
             }
     }
 }
