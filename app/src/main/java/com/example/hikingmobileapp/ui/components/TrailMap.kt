@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -40,7 +40,10 @@ import org.osmdroid.views.overlay.mylocation.MyLocationNewOverlay
 @Composable
 fun TrailMap(
     lines: List<List<GeoPoint>>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // true = harta pe tot ecranul: o poti muta si face zoom; false = harta mica din detaliu, doar de privit
+    interactive: Boolean = false,
+    onClick: () -> Unit = {}
 ) {
     // In Preview-ul din Android Studio nu se descarca harti: aratam doar un dreptunghi
     if (LocalInspectionMode.current) {
@@ -55,18 +58,21 @@ fun TrailMap(
     Box(modifier.clipToBounds()) {
         // MapView e un View clasic Android; AndroidView il pune intr-un ecran Compose
         AndroidView(
-            factory = { context -> createMapView(context, lines, lineColor) },
+            factory = { context -> createMapView(context, lines, lineColor, interactive) },
             // Cand ecranul dispare, oprim descarcarea hartilor si locatia
             onRelease = { it.onDetach() },
             modifier = Modifier.matchParentSize()
         )
-        // Strat transparent peste harta: atingerile nu ajung la ea, deci pagina se deruleaza normal
-        Box(
-            Modifier
-                .matchParentSize()
-                .pointerInput(Unit) {}
-                .semantics { contentDescription = description }
-        )
+        // Strat transparent peste harta mica: atingerile nu ajung la ea, deci pagina se deruleaza normal,
+        // iar o apasare deschide harta pe tot ecranul (clickable nu opreste derularea)
+        if (!interactive) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .clickable(onClick = onClick)
+                    .semantics { contentDescription = description }
+            )
+        }
     }
 }
 
@@ -83,7 +89,7 @@ private val osmTiles = XYTileSource(
     )
 )
 
-private fun createMapView(context: Context, lines: List<List<GeoPoint>>, lineColor: Int): MapView {
+private fun createMapView(context: Context, lines: List<List<GeoPoint>>, lineColor: Int, interactive: Boolean): MapView {
     // Setarile osmdroid se pastreaza in memoria aplicatiei (folder propriu pentru hartile descarcate)
     Configuration.getInstance().load(context, context.getSharedPreferences("osmdroid", Context.MODE_PRIVATE))
     // Serverele OpenStreetMap blocheaza hartile cerute fara un nume propriu de aplicatie
@@ -92,6 +98,8 @@ private fun createMapView(context: Context, lines: List<List<GeoPoint>>, lineCol
     val map = MapView(context)
     map.setTileSource(osmTiles)
     map.zoomController.setVisibility(CustomZoomButtonsController.Visibility.NEVER)
+    // Zoom cu doua degete, doar pe harta mare
+    map.setMultiTouchControls(interactive)
     // Regulile OSM cer sa apara pe harta "© OpenStreetMap contributors"
     map.overlays.add(CopyrightOverlay(context))
 
