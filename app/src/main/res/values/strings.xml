@@ -20,6 +20,7 @@
     <string name="trail_error">Nu s-au putut incarca detaliile traseului</string>
     <string name="trail_length">Lungime: %1$.1f km</string>
     <string name="trail_marking">Marcaj: %1$s</string>
+    <string name="trail_map">Harta traseului</string>
     <string name="weather_title">Vremea acum</string>
     <string name="weather_loading">Se incarca…</string>
     <string name="weather_unavailable">Vremea nu e disponibila</string>

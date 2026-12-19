@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -30,6 +31,7 @@ import com.example.hikingmobileapp.data.remote.CurrentWeather
 import com.example.hikingmobileapp.model.TrailDetails
 import com.example.hikingmobileapp.ui.TrailDetailsUiState
 import com.example.hikingmobileapp.ui.WeatherUiState
+import com.example.hikingmobileapp.ui.components.TrailMap
 import com.example.hikingmobileapp.ui.components.WeatherCard
 import com.example.hikingmobileapp.ui.weatherDescription
 import com.example.hikingmobileapp.ui.theme.HikingMobileAppTheme
@@ -121,6 +123,17 @@ private fun TrailDetailsContent(
         Text(stringResource(R.string.trail_length, details.lengthKm))
         Spacer(modifier = Modifier.height(12.dp))
         Text(stringResource(R.string.trail_marking, details.marking))
+
+        // Unele trasee nu au puncte; atunci nu are ce sa arate harta
+        if (details.lines.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(24.dp))
+            TrailMap(
+                lines = details.lines,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(220.dp)
+            )
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
 
