@@ -11,10 +11,11 @@ Aplicație mobilă de ghidaj și planificare pentru trasee montane.
 
 ### OBIECTIVE
 
-- Afișarea traseelor montane dintr-o zonă selectată într-o listă cu numele, lungimea și marcajul fiecărui traseu.
+- Afișarea traseelor montane dintr-o zonă selectată într-o listă cu numele și marcajul fiecărui traseu.
 - Afișarea detaliilor unui traseu la selectarea lui din listă.
-- Preluarea traseelor din OpenStreetMap (Waymarked Trails) și a prognozei meteo pentru zona traseului din Open-Meteo.
+- Preluarea traseelor din OpenStreetMap (Waymarked Trails) și a vremii curente pentru zona traseului din Open-Meteo.
 - Afișarea traseului pe hartă și a poziției curente a utilizatorului, folosind GPS-ul.
+- Salvarea locală a traseelor favorite, păstrate după repornirea aplicației
 
 ## DEADLINES KB
 ### 2 - liste - DONE
@@ -34,7 +35,7 @@ Munca s-a organizat cu issue-uri în GitHub Projects, câte un branch și un PR 
 - favorite salvate cu Room, care rămân după repornire;
 - mesaje „Se încarcă…” și eroare cu „Reîncearcă” când nu e internet
 
-## API folosit
+## API folosite
 - Waymarked Trails (https://hiking.waymarkedtrails.org/), cu date din OpenStreetMap:
   - lista traseelor dintr-o zonă: api/v1/list/by_area;
   - detaliile unui traseu: api/v1/details/relation/{id}, adică lungimea, marcajul, descrierea și punctele traseului.
