@@ -13,6 +13,9 @@
     <string name="city_label">Oras</string>
     <string name="search_trail">Cauta traseu</string>
     <string name="no_trails">Nu s-au gasit trasee</string>
+    <string name="near_me">In jurul meu</string>
+    <string name="location_denied">Permisiunea de locatie a fost refuzata</string>
+    <string name="no_location">Nu am putut afla locatia. Verifica daca locatia telefonului e pornita.</string>
     <string name="trail_loading">Se incarca traseul…</string>
     <string name="trail_error">Nu s-au putut incarca detaliile traseului</string>
     <string name="trail_length">Lungime: %1$.1f km</string>

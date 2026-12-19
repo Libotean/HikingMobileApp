@@ -18,6 +18,7 @@ import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -46,6 +47,7 @@ fun TrailListScreen(
     cities: List<City>,
     selectedCity: City,
     onCitySelected: (City) -> Unit,
+    onNearMeClick: () -> Unit,
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
     state: TrailListUiState,
@@ -76,6 +78,16 @@ fun TrailListScreen(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
         )
 
+        // Aceeasi cautare ca la oras, dar in jurul pozitiei telefonului
+        OutlinedButton(
+            onClick = onNearMeClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)
+        ) {
+            Text(stringResource(R.string.near_me))
+        }
+
         // Cautare dupa nume in traseele orasului ales; filtrarea o face ViewModel-ul
         OutlinedTextField(
             value = searchQuery,
@@ -98,6 +110,13 @@ fun TrailListScreen(
                 Button(onClick = onRetry) {
                     Text(stringResource(R.string.retry))
                 }
+            }
+
+            TrailListUiState.NoLocation -> CenteredMessage {
+                Text(
+                    text = stringResource(R.string.no_location),
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                )
             }
 
             is TrailListUiState.Success ->
@@ -178,6 +197,7 @@ private fun TrailListPreview(state: TrailListUiState) {
             cities = Cities.all,
             selectedCity = Cities.all.first(),
             onCitySelected = {},
+            onNearMeClick = {},
             searchQuery = "",
             onSearchQueryChange = {},
             state = state,
@@ -198,6 +218,12 @@ fun TrailListLoadingPreview() {
 @Composable
 fun TrailListErrorPreview() {
     TrailListPreview(TrailListUiState.Error)
+}
+
+@Preview(showBackground = true)
+@Composable
+fun TrailListNoLocationPreview() {
+    TrailListPreview(TrailListUiState.NoLocation)
 }
 
 @Preview(showBackground = true)
