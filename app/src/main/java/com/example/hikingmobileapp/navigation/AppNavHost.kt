@@ -1,6 +1,7 @@
 package com.example.hikingmobileapp.navigation
 
 import android.Manifest
+import android.content.pm.PackageManager
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -9,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -98,8 +100,13 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             val details by detailViewModel.details.collectAsStateWithLifecycle()
             // Pe harta se ajunge doar din detaliul incarcat, deci starea e Success
             val lines = (details as? TrailDetailsUiState.Success)?.details?.lines.orEmpty()
+            // Aceeasi verificare ca in TrailMap: permisiunea se cere doar la "In jurul meu"
+            val hasLocationPermission = ContextCompat.checkSelfPermission(
+                LocalContext.current, Manifest.permission.ACCESS_COARSE_LOCATION
+            ) == PackageManager.PERMISSION_GRANTED
             TrailMapScreen(
                 lines = lines,
+                hasLocationPermission = hasLocationPermission,
                 onBack = { navController.popBackStack() }
             )
         }
