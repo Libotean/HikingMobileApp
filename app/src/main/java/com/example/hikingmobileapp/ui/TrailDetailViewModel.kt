@@ -78,10 +78,9 @@ class TrailDetailViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
     }
 
     private suspend fun loadWeather(details: TrailDetails): WeatherUiState {
-        val lat = details.startLat ?: return WeatherUiState.Error
-        val lon = details.startLon ?: return WeatherUiState.Error
+        val start = details.start ?: return WeatherUiState.Error
         return try {
-            WeatherUiState.Success(WeatherApi.instance.getCurrentWeather(lat, lon).current)
+            WeatherUiState.Success(WeatherApi.instance.getCurrentWeather(start.latitude, start.longitude).current)
         } catch (e: IOException) {
             WeatherUiState.Error
         } catch (e: HttpException) {

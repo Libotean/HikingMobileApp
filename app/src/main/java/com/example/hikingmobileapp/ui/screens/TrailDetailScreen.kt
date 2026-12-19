@@ -33,6 +33,7 @@ import com.example.hikingmobileapp.ui.WeatherUiState
 import com.example.hikingmobileapp.ui.components.WeatherCard
 import com.example.hikingmobileapp.ui.weatherDescription
 import com.example.hikingmobileapp.ui.theme.HikingMobileAppTheme
+import org.osmdroid.util.GeoPoint
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -162,8 +163,7 @@ private val previewDetails = TrailDetails(
     lengthKm = 8.7,
     description = "sat Breb – Valea Sunatoarelor – Varful Pietrarul – Varful Gutai",
     itinerary = listOf("Sat Breb", "Varful Gutai"),
-    startLat = 47.73,
-    startLon = 23.88
+    lines = listOf(listOf(GeoPoint(47.73, 23.88), GeoPoint(47.75, 23.90)))
 )
 
 @Preview(showBackground = true)
