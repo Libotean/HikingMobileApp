@@ -46,6 +46,7 @@ fun TrailDetailScreen(
     onRetry: () -> Unit,
     // Ecranul trimite inapoi traseul afisat, ca favoritul sa se salveze cu nume si marcaj
     onToggleFavorite: (TrailDetails) -> Unit,
+    onMapClick: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ){
@@ -83,7 +84,8 @@ fun TrailDetailScreen(
                     details = details.details,
                     isFavorite = isFavorite,
                     weather = weather,
-                    onToggleFavorite = { onToggleFavorite(details.details) }
+                    onToggleFavorite = { onToggleFavorite(details.details) },
+                    onMapClick = onMapClick
                 )
         }
     }
@@ -94,7 +96,8 @@ private fun TrailDetailsContent(
     details: TrailDetails,
     isFavorite: Boolean,
     weather: WeatherUiState,
-    onToggleFavorite: () -> Unit
+    onToggleFavorite: () -> Unit,
+    onMapClick: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -129,6 +132,7 @@ private fun TrailDetailsContent(
             Spacer(modifier = Modifier.height(24.dp))
             TrailMap(
                 lines = details.lines,
+                onClick = onMapClick,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(220.dp)
@@ -189,6 +193,7 @@ fun TrailDetailScreenPreview() {
             weather = WeatherUiState.Success(CurrentWeather(temperature = 4.1, weatherCode = 2, windSpeed = 5.8)),
             onRetry = {},
             onToggleFavorite = {},
+            onMapClick = {},
             onBack = {}
         )
     }
@@ -204,6 +209,7 @@ fun TrailDetailScreenLoadingPreview() {
             weather = WeatherUiState.Loading,
             onRetry = {},
             onToggleFavorite = {},
+            onMapClick = {},
             onBack = {}
         )
     }
@@ -219,6 +225,7 @@ fun TrailDetailScreenErrorPreview() {
             weather = WeatherUiState.Error,
             onRetry = {},
             onToggleFavorite = {},
+            onMapClick = {},
             onBack = {}
         )
     }
