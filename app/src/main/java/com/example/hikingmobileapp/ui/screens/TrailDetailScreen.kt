@@ -41,7 +41,8 @@ fun TrailDetailScreen(
     isFavorite: Boolean,
     weather: WeatherUiState,
     onRetry: () -> Unit,
-    onToggleFavorite: () -> Unit,
+    // Ecranul trimite inapoi traseul afisat, ca favoritul sa se salveze cu nume si marcaj
+    onToggleFavorite: (TrailDetails) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ){
@@ -79,7 +80,7 @@ fun TrailDetailScreen(
                     details = details.details,
                     isFavorite = isFavorite,
                     weather = weather,
-                    onToggleFavorite = onToggleFavorite
+                    onToggleFavorite = { onToggleFavorite(details.details) }
                 )
         }
     }

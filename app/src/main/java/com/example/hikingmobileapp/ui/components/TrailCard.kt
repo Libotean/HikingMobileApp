@@ -15,7 +15,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.hikingmobileapp.ui.theme.HikingMobileAppTheme
 
-// Primeste doar numele si marcajul, ca sa mearga si pentru TrailItem (lista), si pentru Trail (favorite)
+// Primeste doar numele si marcajul, ca sa mearga si pentru TrailItem (lista), si pentru FavoriteTrail (favorite)
 @Composable
 fun TrailCard(
     name: String,

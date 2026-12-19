@@ -55,10 +55,10 @@ fun AppNavHost(modifier: Modifier = Modifier) {
             val weather by detailViewModel.weather.collectAsStateWithLifecycle()
             TrailDetailScreen(
                 details = details,
-                isFavorite = favorites.any { it.id == detail.id },
+                isFavorite = favorites.any { it.trailId == detail.id },
                 weather = weather,
                 onRetry = detailViewModel::loadDetails,
-                onToggleFavorite = { favoritesViewModel.onToggleFavorite(detail.id) },
+                onToggleFavorite = favoritesViewModel::onToggleFavorite,
                 onBack = { navController.popBackStack() }
             )
         }

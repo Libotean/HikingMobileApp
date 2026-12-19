@@ -21,15 +21,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.hikingmobileapp.R
-import com.example.hikingmobileapp.data.TrailRepository
-import com.example.hikingmobileapp.model.Trail
+import com.example.hikingmobileapp.data.FavoriteTrail
 import com.example.hikingmobileapp.ui.components.TrailCard
 import com.example.hikingmobileapp.ui.theme.HikingMobileAppTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoritesScreen(
-    trails: List<Trail>,
+    trails: List<FavoriteTrail>,
     onTrailClick: (Int) -> Unit,
     onRemove: (Int) -> Unit,
     onBack: () -> Unit,
@@ -56,15 +55,15 @@ fun FavoritesScreen(
             }
         } else {
             LazyColumn {
-                items(trails, key = { it.id }) { trail ->
+                items(trails, key = { it.trailId }) { trail ->
                     Column {
                         TrailCard(
                             name = trail.name,
                             marking = trail.marking,
-                            onClick = { onTrailClick(trail.id) }
+                            onClick = { onTrailClick(trail.trailId) }
                         )
                         TextButton(
-                            onClick = { onRemove(trail.id) },
+                            onClick = { onRemove(trail.trailId) },
                             modifier = Modifier.padding(horizontal = 16.dp)
                         ) {
                             Text(stringResource(R.string.remove_favorite))
@@ -81,7 +80,11 @@ fun FavoritesScreen(
 fun FavoritesScreenPreview() {
     HikingMobileAppTheme {
         FavoritesScreen(
-            trails = TrailRepository.getAll().take(3),
+            trails = listOf(
+                FavoriteTrail(1, "Varful Ignis", "Banda rosie"),
+                FavoriteTrail(2, "Creasta Cocosului", "Punct albastru"),
+                FavoriteTrail(3, "Varful Gutai", "Cruce galbena")
+            ),
             onTrailClick = {},
             onRemove = {},
             onBack = {}
